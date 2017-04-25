@@ -50,3 +50,5 @@ Shape detection could end up having unexpected hiccups in the creation.
     * A map of the distance to the ball given the vertical location (and necessarily the horizontal location from the center of the camera for perspective correction) of the center of the circle could be determined and used as another method of stating detection accuracy.  
     * The neural net may be able to be used to detect the relative location of the ball as well as its existence.  
     * From either of these is a further extension to proportionally control the “kicking” speed. Lighter taps would result in better ball control for continuous looping.  However constant slow speeds could take a very long time to get to the ball if it is far away.  
+* Edge Cases
+    * Determine how to locate or identify the ball when it is very close, very far, obscured, or partially off frame. 
