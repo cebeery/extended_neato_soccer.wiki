@@ -1,5 +1,3 @@
-Welcome to the extended_neato_soccer wiki!
-
 # CompRobo Final Project: Neato Soccer, Extended Edition
 For this project, our ostensible goal is to program a robot (a neato vacuum cleaner) to recognize a soccer ball visually, approach it, and kick it into a goal. The real purpose is to develop our own learning goals around computer vision and object recognition via a neural network. The project is largely split along those lines.
 
