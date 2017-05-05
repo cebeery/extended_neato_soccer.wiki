@@ -41,3 +41,7 @@ The first attempt used a simple grey scale conversion of the image. This found s
 In addition to changing the input image, different parameters were tested. By default, simpleBlobDetector looks for dark blobs, however a flag can be set to make the blob detector look for light colored blobs instead.  This resulted in finding new small background circles but not the ball itself within the original grey scale image. Filtering by size was also attempt on the range of 20-200 pixels radii. This was consistent with the labels of the seven neatoSoccer images. A range of 50-80 was also attempted on a subset of the images. Neither test resulted in any blobs being detected. minDistBetweenBlobs parameter was able to successfully tuned for the simple circle image to remove false circles. Varying it in the neatoSoccer images seemed to have no effect. 
 
 Its possible that improved preprocessing to completely remove the background would allow for the soccer ball to be detect. For now however, the SimpleBlobDector will be but aside and a different implementation will be attempted. first. 
+
+**4/24/17** (posted 5/?/17) Hough Circles
+
+**4/25/17** (posted 5/?/17) SimpleBlob Detector Update
