@@ -44,4 +44,8 @@ Its possible that improved preprocessing to completely remove the background wou
 
 **4/24/17** (posted 5/?/17) Hough Circles
 
-**4/25/17** (posted 5/?/17) SimpleBlob Detector Update
+**4/25/17** (posted 5/6/17) After having trying to pre-process the image with various blurring filters for the Hough circles implementation, additional effort was made to the SimpleBlobDector implementation along the same lines.
+
+![SimpleBlobDetector on simple background test image](https://github.com/cebeery/extended_neato_soccer/blob/master/documentation/blobDetector.png)
+
+To get a more accurate representation of the soccer ball images, the simple test image was inverted. This allowed searching for light colored blobs instead of dark. With the application of a blur, most of the circles in the test image were found centered and to scale. However additional finicking of blurring and detector parameters were unable to improve detect of the soccer ball. 
