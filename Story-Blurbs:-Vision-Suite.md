@@ -40,11 +40,31 @@ The first attempt used a simple grey scale conversion of the image. This found s
 
 In addition to changing the input image, different parameters were tested. By default, simpleBlobDetector looks for dark blobs, however a flag can be set to make the blob detector look for light colored blobs instead.  This resulted in finding new small background circles but not the ball itself within the original grey scale image. Filtering by size was also attempt on the range of 20-200 pixels radii. This was consistent with the labels of the seven neatoSoccer images. A range of 50-80 was also attempted on a subset of the images. Neither test resulted in any blobs being detected. minDistBetweenBlobs parameter was able to successfully tuned for the simple circle image to remove false circles. Varying it in the neatoSoccer images seemed to have no effect. 
 
-Its possible that improved preprocessing to completely remove the background would allow for the soccer ball to be detect. For now however, the SimpleBlobDector will be but aside and a different implementation will be attempted. first. 
+Its possible that improved preprocessing to completely remove the background would allow for the soccer ball to be detect. For now however, the SimpleBlobDetector will be but aside and a different implementation will be attempted. first. 
 
-**4/24/17** (posted 5/?/17) Hough Circles
+**4/24/17** (posted 5/6/17) The third circle detection implementation examined was Hough Circles. Even before adjusting parameters it was clear this would be a more feasible implementation than the previous. Although it detected many false circles, the soccer ball was detected. 
 
-**4/25/17** (posted 5/6/17) After having trying to pre-process the image with various blurring filters for the Hough circles implementation, additional effort was made to the SimpleBlobDector implementation along the same lines.
+![Untuned Hough circle result](https://github.com/cebeery/extended_neato_soccer/blob/master/documentation/houghCircles_raw.png)
+
+Like SimpleBlobDetector, the minimum and maximum size of the circles could be set in addition to the convergence threshold between detected circles' centers. Filtering by size was also attempt on the range of 20-250 pixels radii. This was consistent with the labels of the seven neatoSoccer test images. The Hough circles call also has two unlabelled parameters that as used for the internal contour finder. By default, the first is approximately twice value of the second. However, better results were found at a ratio of 1:1. In addition to changing parameters, image pre-processing was applied in the form of a blur. Below show a median blur of kernel size 5. The blue circle represents the circle the Hough circle function is most certain of. 
+
+![Parameter Adjusted Hough circle result](https://github.com/cebeery/extended_neato_soccer/blob/master/documentation/houghCircles_firstFilter.png)
+
+Several different blurs were tested including averaging, median blur and Gaussian blur. Square kernel sizes of 3-13 were tested. A bilateral filter was also test. The kernel sizes needed to be substantially high before good results were seen. Sizes of 9 tended to find strictly the ball as the most certain circle or nothing. The median and Gaussian blur at kernel size 7 tended to cut out many of the false positives while still finding the soccer ball.  Some blurring attempts changed where the circle was seen or completely filtered out the soccer ball. 
+
+![Final Blur Hough circle result](https://github.com/cebeery/extended_neato_soccer/blob/master/documentation/houghCircles.png)
+
+![Blur Misaligning Hough circle result](https://github.com/cebeery/extended_neato_soccer/blob/master/documentation/houghCircles_blur.png)
+
+Some other attempts at processing were made. Image masking based on saturation, hue, and color were attempt. Circles were no found in these attempts. Direct feeding of blurred hue and saturation image components was tested will some positive result. 
+
+![Saturation Hough circle test](https://github.com/cebeery/extended_neato_soccer/blob/master/documentation/houghCircles_saturation.png)
+
+![Hue Hough circle test](https://github.com/cebeery/extended_neato_soccer/blob/master/documentation/houghCircles_hue.png)
+
+The final set up used a median blur of kernel size 9 on a normal greyscale image. This had 2/3 positive results on the test images. If more time is spent on this implementation, the strictness of the solution set will be moderated to consistently find the ball, even if it is not the most certain circle. A second filter will then be applied to the circle set to remove false positives via an average color in circle check. 
+
+**4/25/17** (posted 5/6/17) After having trying to pre-process the image with various blurring filters for the Hough circles implementation, additional effort was made to the SimpleBlobDetector implementation along the same lines.
 
 ![SimpleBlobDetector on simple background test image](https://github.com/cebeery/extended_neato_soccer/blob/master/documentation/blobDetector.png)
 
