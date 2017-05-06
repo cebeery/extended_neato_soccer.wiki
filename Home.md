@@ -7,7 +7,7 @@ To see a description of the originally proposed project, goals, and timeline see
 ## The Story So Far
 As a part of documenting our learning during the development project, a few incremental blog posts about the paths we took as we developed the computer vision and neural network parts of the software were made. These story blurbs can be navigated to from the right-hand side page menu. Like the the project, these blurbs are divided into [Neural Network](https://github.com/cebeery/extended_neato_soccer/wiki/Story-Blurbs:-Neural-Network), [Vision Suite](https://github.com/cebeery/extended_neato_soccer/wiki/Story-Blurbs:-Vision-Suite), and [Framework](https://github.com/cebeery/extended_neato_soccer/wiki/Story-Blurbs:-Framework) groupings.  
 
-## Final Project Implementation Overview
+## Final Project Implementation Details
 
 > Framework
 
@@ -30,6 +30,9 @@ In this section, we'll detail each core module, describing its role in our code 
 One of the first challenges we faced was the need to quickly gather and tag a series of images of the soccer ball. To do this, we created a program named 'Ball Tinder'. When run, Ball Tinder streams frames from the neato's camera, crops/downsamples the image, and accepts user input to classify the frames as either a ball or not a ball. For a control scheme, we chose to use the arrow keys to classify incoming frames, taking inspiration from the popular app Tinder (thus the name). As a particular quirk of this module, we used the [Pygame](https://pypi.python.org/pypi/Pygame) library to build our interface code as it had powerful and easy to use windowing, drawing, and keyboard-input features.
 
 Ball Tinder was a great asset to our project as it made data gathering, formatting, and classification a short exercise. With it, we gathered, formatted, and classified over 1000 images total in less than a couple hours.
+
+![Ball Tinder in Action](https://github.com/cebeery/extended_neato_soccer/blob/master/documentation/ball_tinder.png)
+
 
 #### Neural Net Configuration and Training
 We entered this project highly unsure of what appropriate configurations of a neural network might be or which tools were best for creating neural nets. Largely following [Daniel Nouri's excellent tutorial](http://danielnouri.org/notes/2014/12/17/using-convolutional-neural-nets-to-detect-facial-keypoints-tutorial/), we opted to use the library [NoLearn](https://pypi.python.org/pypi/nolearn), which wraps [Lasagne](https://pypi.python.org/pypi/Lasagne), which wraps [Theano](https://pypi.python.org/pypi/Theano).
