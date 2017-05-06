@@ -11,8 +11,13 @@ As a part of documenting our learning during the development project, a few incr
 
 > Framework
 
-> Neural Network
->> Ball Tinder
+### Neural Network
+
+#### Ball Tinder
+
+#### Network Configuration/Architecture
+
+#### Network Results
 
 > Vision Suite Implementations
 >> AccuracyChecker
