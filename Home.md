@@ -19,6 +19,12 @@ Our simple two-state FSM tracks the current state a class function object. This 
 
 Two states were implemented. DetermineBall calls the pretrained neural network to  determine if there is or is not a ball within frame. If the ball is in frame, the state transitions to the alignNeato state. If no ball is found, the Neato rotates until a ball is in frame. In the alignNeato state, one of the vision suite implementations is called to locate the size and location of the ball in the image. Currently manual commenting and un-commenting is used to chose which implementation is called. If the center of the ball is within 20 pixels of the center of the frame, the state machine drives forward to kick or dribble the soccer ball. If the ball is not centered, a proportional control is used to rotate the robot and a Guassian function is used to slowly move the robot forward. The latter was included to allow for smoother dribbling of the soccer ball. 
 
+Check out the videos below of our system in action:  
+[Extended Neato Soccer I](https://www.youtube.com/watch?v=J7cU9P8ljLs)  
+[Extended Neato Soccer II](https://www.youtube.com/watch?v=tqsIdTUD2Gc)  
+
+
+
 ### Neural Network
 This was our first time working with neural networks or machine learning in general. Because we were so new, we took special care to make a tool-set architecture that was **readily reconfigurable** and to maintain a **simple, unchanging interface** for client code. The specific modules we created were:
 
